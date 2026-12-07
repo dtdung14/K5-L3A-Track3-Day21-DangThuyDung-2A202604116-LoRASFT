@@ -3,7 +3,7 @@
 Nhóm: Đặng Thuỳ Dung (cá nhân) · Máy: Colab T4 (train, so sánh, export) + CPU laptop (mask audit) · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-DangThuyDung-2A202604116-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link Google Drive thư mục lab21] · Công cụ AI đã dùng: Claude Code (Claude Opus 5.5)
+Link adapter / GGUF: https://drive.google.com/drive/folders/1nS3Fem0I9kewRCJgx3FPupLVi0SnGUcz?usp=sharing (adapter `n21-lora/`, `n21-f16.gguf`, `n21-Q8_0.gguf`, `n21-Q4_K_M.gguf`) · Công cụ AI đã dùng: Claude Code (Claude Opus 5.5)
 
 ## 1 · Mask audit
 Mỗi dòng train chỉ tính loss trên quyết định cuối `<tool_call>…</tool_call><|im_end|>` (37 / 1194 token ≈ 3.1% ở dòng mẫu A-0002; 3.1% trên toàn bộ 1040 dòng). System prompt, câu của user, các tool call trước và mọi tool result chỉ là context: tool result là lời của database chứ không phải của model, train lên nó sẽ dạy model tự bịa observation. Script cũng xác nhận prompt lúc inference là prefix của text lúc train, điều mà render cả trajectory một lần không đảm bảo (chỉ 1/4 lượt).
